@@ -1,0 +1,51 @@
+# After your first successful install, run `pip freeze > requirements.txt` to pin exact versions.
+
+# Web framework
+fastapi
+uvicorn[standard]
+python-multipart
+websockets
+
+# Database
+sqlalchemy>=2.0
+alembic
+psycopg2-binary
+
+# Validation and settings
+pydantic>=2.0
+pydantic-settings
+email-validator
+
+# Auth and security
+python-jose[cryptography]
+bcrypt==4.0.1
+passlib[bcrypt]
+slowapi
+
+# Job API calls and caching
+httpx
+cachetools
+
+# Resume parsing
+PyMuPDF
+python-docx
+
+# Agent
+langgraph
+langchain-core
+langchain-google-genai
+
+# Scheduler
+apscheduler
+
+# Existing AI Agent dependencies (preserved)
+python-dotenv
+langchain
+chromadb
+pypdf
+tavily-python
+
+# Testing
+pytest
+pytest-asyncio
+respx
