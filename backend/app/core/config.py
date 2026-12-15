@@ -54,6 +54,19 @@ class Settings(BaseSettings):
         populate_by_name=True,
     )
 
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def _normalize_database_url(cls, value: str) -> str:
+        """Ensure bare Postgres URLs use psycopg2 rather than SQLAlchemy 2.1's psycopg3 default."""
+        if not isinstance(value, str):
+            return value
+        url = value.strip()
+        if url.startswith("postgres://"):
+            return "postgresql+psycopg2://" + url[len("postgres://") :]
+        if url.startswith("postgresql://"):
+            return "postgresql+psycopg2://" + url[len("postgresql://") :]
+        return url
+
     @field_validator("JOB_API_PROVIDER", mode="before")
     @classmethod
     def _normalize_job_provider(cls, value: str) -> str:
