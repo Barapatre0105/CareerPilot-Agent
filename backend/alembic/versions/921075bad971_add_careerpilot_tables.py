@@ -1,7 +1,7 @@
 """add careerpilot tables
 
 Revision ID: 921075bad971
-Revises: 
+Revises: 0001a1b2c3d4
 Create Date: 2026-12-09 20:21:20.757163
 
 """
@@ -13,7 +13,7 @@ import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
 revision: str = '921075bad971'
-down_revision: Union[str, Sequence[str], None] = None
+down_revision: Union[str, Sequence[str], None] = '0001a1b2c3d4'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
